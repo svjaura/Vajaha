@@ -15,6 +15,35 @@ npx --yes serve dist -l 4173   # open http://localhost:4173
 
 Vercel runs `node build.mjs` with `VERCEL_ENV=production`, so production deploys automatically get the production build.
 
+## The two SVJ looks
+
+The same content can be built three ways. Pick one with the `SITE_THEME` setting:
+
+| `SITE_THEME` | Look | Code |
+| --- | --- | --- |
+| `night` | **Night Run.** Carbon fibre, Y-shaped lime running lights, an engine start button that revs a tachometer, a driver card, a lap-chart timeline. | `themes/svj.mjs`, `src/svj-base.css`, `src/svj-night.css` |
+| `studio` | **Studio.** A white photo studio, a liquid-chrome SVJ that follows your cursor like a studio light, six paint colours that respray the whole site, a turntable portrait, a window sticker with the numbers. | `themes/svj.mjs`, `src/svj-base.css`, `src/svj-studio.css` |
+| not set | The original rookie-card build | `build.mjs`, `src/site.css` |
+
+```bash
+npm run preview:night    # http://localhost:4175
+npm run preview:studio   # http://localhost:4176
+```
+
+To make one of them the live site, add an environment variable in Vercel (Project → Settings → Environment Variables): `SITE_THEME` = `night` or `studio`, then redeploy.
+
+Both looks share `src/svj.js` for the glass shine, scroll reveals, the start button, the paint picker and YouTube players. The "liquid glass" panels are real refraction in Chrome and Edge (an SVG displacement filter) and a frosted blur everywhere else.
+
+## Adding your own photos
+
+Preview builds show dashed "photo slot" boxes that say which picture goes there and what file name to use. To fill one:
+
+1. Save the photo as the file name the slot shows, for example `public/images/pbtb-mayor.jpg`. JPG or WebP, about 1600px on the long side is plenty.
+2. In `content.mjs`, find the same key in `photos` (for example `pbtbMayor`) and fix the `alt` text so it says exactly who and what is in the picture. Name people only if they're fine with it. For the mayor photo, put the mayor's name and city in the alt text, because Google and AI assistants read it.
+3. Rebuild. The photo appears everywhere that key is used. Slots never show on the live site, so an empty one just stays hidden.
+
+To add a brand new photo, add an entry to `photos`, then add its key to `gallery` (the /photos/ page), `cameraRoll` (the strip on the home page) or a project's `images`.
+
 ## Editing
 
 Almost everything lives in `content.mjs`:

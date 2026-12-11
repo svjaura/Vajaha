@@ -23,6 +23,7 @@ Nobody can order a Google knowledge panel. Google builds one when it's confident
 4. **Google Search Console** (search.google.com/search-console): add each site as a *Domain* property, verify with the TXT record it gives you (Namecheap → Advanced DNS), then submit `https://vajaha.com/sitemap.xml` and `https://phonesbacktobama.com/sitemap.xml`. Use URL Inspection → Request indexing on the home pages.
 5. **Bing Webmaster Tools** (bing.com/webmasters): import from Search Console. Bing powers ChatGPT search and Copilot, so this matters for AI answers.
 6. Run both home pages through Google's **Rich Results Test** and fix anything it flags.
+7. **IndexNow** (vajaha.com with either SVJ look): after each production deploy, run `node scripts/indexnow.mjs`. It tells Bing and the other IndexNow engines which pages changed, so updates show up in Bing, Copilot and ChatGPT search within days instead of weeks. Google doesn't use IndexNow; Search Console covers Google.
 
 ## Make every profile say the same thing (week one)
 

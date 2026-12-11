@@ -11,6 +11,9 @@ import { fileURLToPath } from 'node:url';
 import * as C from './content.mjs';
 import { ensureFonts, ensureImages, renderPngs, xml, dataUri } from './scripts/assets.mjs';
 
+// SITE_THEME=night or SITE_THEME=studio builds one of the SVJ looks instead (themes/svj.mjs).
+if (process.env.SITE_THEME && process.env.SITE_THEME !== 'cards') { await import('./themes/svj.mjs'); process.exit(0); }
+
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'dist');
 const PUB = join(ROOT, 'public');

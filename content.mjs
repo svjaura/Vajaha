@@ -70,10 +70,23 @@ export const photos = {
   sridecors2: { src: '/images/sridecors-2.jpg', alt: 'A SriDecors stage decor', note: 'SriDecors', draft: true, want: 'Another SriDecors event' },
   state: { src: '/images/deca-state.jpg', alt: 'Sai Vajaha at the Alabama DECA state conference', note: 'state champs', draft: true, want: 'Alabama DECA state conference' },
   math: { src: '/images/math-tournament.jpg', alt: 'Sai Vajaha at the Alabama Statewide Math Tournament', note: 'math', draft: true, want: 'Math tournament (optional)' },
+  lineWeigh: { src: '/images/half-pan-line-weigh.jpg', from: 'https://halfpan.app/photos/line-weigh-1400.jpg', alt: 'Sai Vajaha tonging chicken from the line into a bowl that sits on a kitchen scale', note: 'weighing it on the line' },
+  closePans: { src: '/images/half-pan-close-pans.jpg', from: 'https://halfpan.app/photos/close-pans-1240.jpg', alt: 'Steel pans on a food line at close: rice, beans running low, an empty pan and the last of the chicken', note: 'the line at close' },
+  halfpanApp: { src: '/images/half-pan-crew-log.png', from: 'https://halfpan.app/screens/crew-log-1280.png', alt: 'The Half Pan crew screen, logging a weigh-in (example data)', note: 'the crew screen (example data)' },
+  // Slots for phone photos. Drop the file at the path in `src` and it shows up; edit the alt text to say exactly what's in it.
+  pbtbMayor: { src: '/images/pbtb-mayor.jpg', alt: 'Sai Vajaha with the mayor, talking about Phones Back to Bama', note: 'with the mayor', draft: true, want: 'You with the mayor (Phones Back to Bama)' },
+  pbtbTv: { src: '/images/pbtb-on-tv.jpg', alt: 'Sai Vajaha interviewed on local TV about Phones Back to Bama', note: 'on the news', draft: true, want: 'A still of you on WBRC or ABC 33/40' },
+  decaTeam: { src: '/images/deca-team.jpg', alt: 'Sai Vajaha with his DECA chapter', note: 'the chapter', draft: true, want: 'You with your DECA chapter' },
+  candid1: { src: '/images/sai-candid-1.jpg', alt: 'Sai Vajaha', note: '', draft: true, want: 'Any favorite photo of you (phone pic is fine)' },
+  candid2: { src: '/images/sai-candid-2.jpg', alt: 'Sai Vajaha', note: '', draft: true, want: 'Another favorite photo' },
+  candid3: { src: '/images/sai-candid-3.jpg', alt: 'Sai Vajaha', note: '', draft: true, want: 'One more (building, presenting, traveling)' },
 };
 
 // Camera roll on the home page, in this order.
-export const cameraRoll = ['westridgeFounders', 'stage', 'qdobaStore', 'icdc', 'scale', 'sridecors1', 'qdobaCrew', 'panToBin', 'headshot', 'state'];
+// The /photos/ page, in order. Any key from `photos`; empty slots only show in preview.
+export const gallery = ['portrait', 'lineWeigh', 'stage', 'icdc', 'state', 'decaTeam', 'pbtbMayor', 'pbtbTv', 'westridgeFounders', 'qdobaCrew', 'qdobaStore', 'scale', 'panToBin', 'sridecors1', 'sridecors2', 'math', 'headshot', 'candid1', 'candid2', 'candid3'];
+
+export const cameraRoll = ['lineWeigh', 'westridgeFounders', 'stage', 'qdobaStore', 'icdc', 'scale', 'sridecors1', 'qdobaCrew', 'panToBin', 'headshot', 'state'];
 
 // One-line answer used everywhere (meta description, llms.txt, about page).
 // Keep LinkedIn "About", press bios and other sites saying the same thing.
@@ -152,7 +165,7 @@ export const work = [
     slug: 'half-pan', name: 'Half Pan', kind: 'company',
     role: 'Co-founder', period: '2026 – present', start: '2026', status: 'Live and free',
     url: 'https://halfpan.app', featured: true,
-    images: ['panToBin', 'scale', 'halfpanCard'],
+    images: ['lineWeigh', 'halfpanCard', 'scale', 'closePans', 'halfpanApp', 'panToBin'],
     oneLiner: 'A free app that helps kitchen crews weigh what they throw out and make less of it. Started at our family’s Qdoba in Hoover.',
     chips: ['24% less food thrown out by week four', 'English, Spanish and Telugu', 'Free for kitchens'],
     tldr: 'Half Pan is a free app that helps restaurant kitchen crews weigh what they throw out and make less of it. Sai Vajaha built the app and co-founded Half Pan with Jai Varikuti, starting at his family’s QDOBA in Hoover, Alabama, where the crew threw out 24% less food by week four.',
@@ -222,6 +235,20 @@ export const work = [
     sections: [
       { h: 'The work', p: ['I ran the paid campaigns for the location: made and tested creatives, killed what didn’t work, and scaled the ad sets that did. That got the location to 100K+ views a month and measurable in-store traffic.'] },
       { h: 'What else it gave me', p: ['Working the line is where I saw how much food gets thrown out every shift. That became <a href="/work/half-pan/">Half Pan</a>.'] },
+    ],
+  },
+  {
+    slug: 'cahaba-labs', name: 'Cahaba Labs', kind: 'company',
+    role: 'Founder', period: 'Nov 2026 – present', start: '2026-11', status: '',
+    url: 'https://cahabalabs.vercel.app', featured: false, draft: true,
+    images: [],
+    oneLiner: 'AI tools for Alabama businesses: forms, quotes, reports and follow-ups done in minutes, checked, and ready for the team to send.',
+    chips: ['AI automation', 'Alabama businesses'],
+    tldr: 'Cahaba Labs is Sai Vajaha’s AI automation studio for Alabama businesses. It builds tools that turn forms, quotes, reports and follow-ups into minutes of work, checked and ready for a team to send. TODO: confirm before this goes live, and take the phone number off cahabalabs.vercel.app first.',
+    org: { type: 'Organization', name: 'Cahaba Labs', url: 'https://cahabalabs.vercel.app', foundingLocation: 'Hoover, Alabama', cofounders: [] },
+    sections: [
+      { h: 'What it does', p: ['Cahaba Labs builds AI tools for Alabama businesses. Forms, quotes, reports and follow-ups get done in minutes, checked, and ready for the team to send.'] },
+      { h: 'The proof', p: ['A teammate and I built <a href="/work/waypoint/">MoveShare at Waypoint</a>. Waypoint has recorded $15,000 to $20,000 a month in savings from it.'] },
     ],
   },
   {
