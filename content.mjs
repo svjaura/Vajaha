@@ -238,20 +238,6 @@ export const work = [
     ],
   },
   {
-    slug: 'cahaba-labs', name: 'Cahaba Labs', kind: 'company',
-    role: 'Founder', period: 'Nov 2026 – present', start: '2026-11', status: '',
-    url: 'https://cahabalabs.vercel.app', featured: false, draft: true,
-    images: [],
-    oneLiner: 'AI tools for Alabama businesses: forms, quotes, reports and follow-ups done in minutes, checked, and ready for the team to send.',
-    chips: ['AI automation', 'Alabama businesses'],
-    tldr: 'Cahaba Labs is Sai Vajaha’s AI automation studio for Alabama businesses. It builds tools that turn forms, quotes, reports and follow-ups into minutes of work, checked and ready for a team to send. TODO: confirm before this goes live, and take the phone number off cahabalabs.vercel.app first.',
-    org: { type: 'Organization', name: 'Cahaba Labs', url: 'https://cahabalabs.vercel.app', foundingLocation: 'Hoover, Alabama', cofounders: [] },
-    sections: [
-      { h: 'What it does', p: ['Cahaba Labs builds AI tools for Alabama businesses. Forms, quotes, reports and follow-ups get done in minutes, checked, and ready for the team to send.'] },
-      { h: 'The proof', p: ['A teammate and I built <a href="/work/waypoint/">MoveShare at Waypoint</a>. Waypoint has recorded $15,000 to $20,000 a month in savings from it.'] },
-    ],
-  },
-  {
     slug: 'svj-ecommerce', name: 'SVJ E-Commerce', kind: 'private',
     role: 'Founder', period: 'Jan 2026 – present', start: '2026-01', status: 'Private',
     url: '', private: true, page: false,

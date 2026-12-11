@@ -1,11 +1,11 @@
 // vajaha.com — the SVJ builds. Two looks over the same content.mjs and the same search setup.
 //
-//   SITE_THEME=night   "Night Run": carbon fibre, a hex SVJ badge, Y-shaped light signatures,
+//   (default)          "Studio", the live site: a white photo studio, a liquid-chrome SVJ lit by
+//                      your cursor, a paint picker that re-sprays the whole site, a window sticker.
+//   SITE_THEME=night   "Night Run", the dark alternate: carbon fibre, Y-shaped light signatures,
 //                      an engine-start button and an instrument cluster for the numbers.
-//   SITE_THEME=studio  "Studio": a white photo studio, a liquid-chrome SVJ lit by your cursor,
-//                      a paint picker that re-sprays the whole site, and a window sticker.
 //
-// build.mjs hands off to this file when SITE_THEME is set. Everything a search engine or an
+// build.mjs hands off to this file unless SITE_THEME=cards. Everything a search engine or an
 // AI assistant reads (titles, structured data, llms.txt, sitemap) is identical in both looks.
 import { mkdirSync, writeFileSync, readFileSync, existsSync, cpSync, rmSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -15,7 +15,7 @@ import * as C from '../content.mjs';
 import { ensureImages, renderPngs, xml } from '../scripts/assets.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const THEME = process.env.SITE_THEME === 'studio' ? 'studio' : 'night';
+const THEME = process.env.SITE_THEME === 'night' ? 'night' : 'studio';
 const NIGHT = THEME === 'night';
 const PROD = process.env.VERCEL_ENV === 'production' || process.env.SITE_MODE === 'production';
 const OUT = join(ROOT, process.env.OUT_DIR || 'dist');

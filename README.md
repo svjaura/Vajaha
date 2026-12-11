@@ -1,38 +1,27 @@
 # vajaha.com
 
-Sai Vajaha's personal site. It's a "Series 1" rookie card set: every card is something Sai actually did, and each card opens the story behind it.
+Sai Vajaha's personal site, in the SVJ **Studio** look: a white photo studio, a liquid-chrome SVJ that catches the light as your cursor moves, six paint colours that respray the whole site (the choice is remembered), a turntable portrait and a window sticker with the numbers.
 
-No framework. `content.mjs` holds the words, `build.mjs` turns them into plain HTML in `dist/`, and `src/` holds the CSS and JS.
+No framework. `content.mjs` holds the words, `themes/svj.mjs` turns them into plain HTML in `dist/`, and `src/svj-*.css` plus `src/svj.js` hold the styles and the small bit of JavaScript.
 
 ## Run it
 
 ```bash
 npm install
-node build.mjs                 # preview build: shows drafts, TODOs and empty photo frames
+npm run preview                       # preview build at http://localhost:4173: shows drafts, TODOs and empty photo slots
 SITE_MODE=production node build.mjs   # what the live site gets
-npx --yes serve dist -l 4173   # open http://localhost:4173
 ```
 
 Vercel runs `node build.mjs` with `VERCEL_ENV=production`, so production deploys automatically get the production build.
 
-## The two SVJ looks
+### Other looks (kept, not live)
 
-The same content can be built three ways. Pick one with the `SITE_THEME` setting:
+- `SITE_THEME=night` builds **Night Run**, the dark version (carbon fibre, engine start button, tachometer). `npm run preview:night` opens it on port 4175.
+- `SITE_THEME=cards` builds the original rookie-card site from `build.mjs` and `src/site.css`.
 
-| `SITE_THEME` | Look | Code |
-| --- | --- | --- |
-| `night` | **Night Run.** Carbon fibre, Y-shaped lime running lights, an engine start button that revs a tachometer, a driver card, a lap-chart timeline. | `themes/svj.mjs`, `src/svj-base.css`, `src/svj-night.css` |
-| `studio` | **Studio.** A white photo studio, a liquid-chrome SVJ that follows your cursor like a studio light, six paint colours that respray the whole site, a turntable portrait, a window sticker with the numbers. | `themes/svj.mjs`, `src/svj-base.css`, `src/svj-studio.css` |
-| not set | The original rookie-card build | `build.mjs`, `src/site.css` |
+Every look reads the same `content.mjs` and produces the same titles, structured data, sitemap and `llms.txt`, so switching never costs search ranking.
 
-```bash
-npm run preview:night    # http://localhost:4175
-npm run preview:studio   # http://localhost:4176
-```
-
-To make one of them the live site, add an environment variable in Vercel (Project → Settings → Environment Variables): `SITE_THEME` = `night` or `studio`, then redeploy.
-
-Both looks share `src/svj.js` for the glass shine, scroll reveals, the start button, the paint picker and YouTube players. The "liquid glass" panels are real refraction in Chrome and Edge (an SVG displacement filter) and a frosted blur everywhere else.
+The "liquid glass" panels are real refraction in Chrome and Edge (an SVG displacement filter) and a frosted blur everywhere else.
 
 ## Adding your own photos
 
@@ -52,11 +41,13 @@ Almost everything lives in `content.mjs`:
 | --- | --- |
 | Bios, the one-liner, big numbers | `oneLiner`, `bios`, `numbers` |
 | A project or job | `work` (each item becomes `/work/<slug>/`) |
-| The story timeline | `story` (chapter numbers map to cards in `STORYCARD` in `build.mjs`) |
-| The trading cards | `cards` (oldest first) |
+| The story timeline | `story` (the "Build log" on the home page and /story/) |
+| The order of projects in "Things I've built" | `ORDER` near the top of `themes/svj.mjs` |
 | News coverage | `inTheNews` (shows on /press/, in llms.txt and in Google's structured data) |
-| Awards, FAQ, resume | `awards`, `faqs`, `resume` |
+| Awards, FAQ, resume | `awards`, `faqs`, `resume` (the window sticker's "Factory options" are the top four awards) |
 | Photos | `photos` (file in `public/images/`, or a `from` URL the build downloads once) |
+| Which photos show where | `gallery` (/photos/), `cameraRoll` (home page strip), a project's `images` |
+| Paint colours | `PAINTS` in `themes/svj.mjs` and the matching `html[data-paint=…]` rules in `src/svj-studio.css` |
 
 When you change content, bump `site.updated` at the top of `content.mjs`. It feeds the sitemap and the "last updated" dates search engines read.
 

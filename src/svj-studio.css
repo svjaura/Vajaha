@@ -119,7 +119,7 @@ a.wk:hover{box-shadow:inset 1px 1px 0 #fff,0 0 0 2px var(--paint),0 30px 60px -3
 .wk-stat::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--paint)}
 .plate{background:linear-gradient(160deg,#fbfbf9,#e2e2dd)}
 .plate b{font-weight:900;background:linear-gradient(#fff,#9aa0a6 46%,#2b2e33 50%,#f2f2f0 56%,var(--paint) 82%,#3a3d42);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px rgba(0,0,0,.25)}
-.sec-no{font:900 34px/1 var(--fd);letter-spacing:-.04em;background:linear-gradient(#fff,#9aa0a6 46%,#2b2e33 50%,#f2f2f0 56%,var(--paint) 82%,#3a3d42);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.8px rgba(0,0,0,.3)}
+.sec-no{align-self:start;justify-self:start;font:900 34px/1 var(--fd);letter-spacing:-.04em;background:linear-gradient(#fff,#9aa0a6 46%,#2b2e33 50%,#f2f2f0 56%,var(--paint) 82%,#3a3d42);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.8px rgba(0,0,0,.3)}
 .laps>li{border-top:1px solid var(--line)}
 .podium .top b{font-weight:800;letter-spacing:-.03em}
 .nw,.podium li,.faq details{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.9);box-shadow:var(--lift)}

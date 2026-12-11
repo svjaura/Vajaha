@@ -6,10 +6,8 @@
     "build": "node build.mjs",
     "build:prod": "SITE_MODE=production node build.mjs",
     "preview": "node build.mjs && npx --yes serve dist -l 4173",
-    "build:night": "SITE_THEME=night node build.mjs",
-    "build:studio": "SITE_THEME=studio node build.mjs",
     "preview:night": "SITE_THEME=night OUT_DIR=dist-night node build.mjs && npx --yes serve dist-night -l 4175",
-    "preview:studio": "SITE_THEME=studio OUT_DIR=dist-studio node build.mjs && npx --yes serve dist-studio -l 4176"
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "engines": {
     "node": ">=20"

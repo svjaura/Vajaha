@@ -11,8 +11,9 @@ import { fileURLToPath } from 'node:url';
 import * as C from './content.mjs';
 import { ensureFonts, ensureImages, renderPngs, xml, dataUri } from './scripts/assets.mjs';
 
-// SITE_THEME=night or SITE_THEME=studio builds one of the SVJ looks instead (themes/svj.mjs).
-if (process.env.SITE_THEME && process.env.SITE_THEME !== 'cards') { await import('./themes/svj.mjs'); process.exit(0); }
+// The live site is the SVJ "Studio" look in themes/svj.mjs. SITE_THEME=night builds the dark
+// alternate, and SITE_THEME=cards builds the original rookie-card site below (kept for reference).
+if (process.env.SITE_THEME !== 'cards') { await import('./themes/svj.mjs'); process.exit(0); }
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'dist');
