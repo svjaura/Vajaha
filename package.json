@@ -1,0 +1,16 @@
+{
+  "name": "vajaha-com",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:prod": "SITE_MODE=production node build.mjs",
+    "preview": "node build.mjs && npx --yes serve dist -l 4173"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}
